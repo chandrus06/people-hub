@@ -18,6 +18,8 @@ import { ToastModule } from 'primeng/toast';
 export class AppComponent implements OnInit {
   title = 'people-hub';
   sidebarVisible = false;
+  sidebarCollapsed = false;
+  mobileSidebarOpen = false;
   isLoginPage = false;
 
   constructor(
@@ -26,11 +28,20 @@ export class AppComponent implements OnInit {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.isLoginPage = event.urlAfterRedirects === '/login' || event.urlAfterRedirects === '/' || event.urlAfterRedirects === '/signup';
+        this.mobileSidebarOpen = false;
       }
     });
   }
 
   ngOnInit() {
-   
+
+  }
+
+  toggleMobileSidebar() {
+    this.mobileSidebarOpen = !this.mobileSidebarOpen;
+  }
+
+  closeMobileSidebar() {
+    this.mobileSidebarOpen = false;
   }
 }

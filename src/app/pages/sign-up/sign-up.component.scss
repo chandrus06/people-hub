@@ -515,9 +515,14 @@ small {
 
 
   .signup-container {
+    height: auto;
     flex-direction: column;
 
     border-radius: 18px;
+  }
+
+  .signup-card {
+    flex-direction: column;
   }
 
 

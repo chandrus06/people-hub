@@ -120,7 +120,7 @@
 </div>
 
 <!-- Dialog for adding a user -->
-<p-dialog header="Add User Details" [(visible)]="displayModal" [modal]="true" [style]="{width: '700px'}" [draggable]="false" [resizable]="false">
+<p-dialog header="Add User Details" [(visible)]="displayModal" [modal]="true" [style]="{width: 'min(700px, 94vw)'}" [draggable]="false" [resizable]="false">
   <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="p-fluid">
     
     <div class="form-grid">

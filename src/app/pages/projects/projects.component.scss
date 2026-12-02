@@ -283,10 +283,33 @@
 }
 
 @media (max-width: 768px) {
+  .projects-container {
+    padding: 0.5rem;
+  }
+  .header-section {
+    margin-bottom: 1.25rem;
+    h1 { font-size: 1.35rem; }
+  }
+  .custom-card {
+    padding: 1rem;
+  }
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
   .banner-grid {
     grid-template-columns: 1fr;
+  }
+  :host ::ng-deep .custom-tabs .p-tabview-nav {
+    flex-wrap: wrap;
+    li .p-tabview-nav-link {
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+@media (max-width: 480px) {
+  .submit-action .btn {
+    width: 100%;
+    justify-content: center;
   }
 }

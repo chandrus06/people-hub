@@ -381,12 +381,50 @@
   }
 }
 
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 @media (max-width: 1200px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .banner-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
+  :host { padding: 0.5rem; }
   .stats-grid { grid-template-columns: 1fr; }
-  .header-row { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .toolbar { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    .title-section h1 { font-size: 1.4rem; }
+    .actions-section {
+      flex-wrap: wrap;
+      width: 100%;
+      .btn { flex: 1 1 auto; justify-content: center; }
+    }
+  }
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    .toolbar-left { flex-wrap: wrap; }
+    .toolbar-right {
+      width: 100%;
+      .search-box {
+        flex: 1;
+        min-width: 0;
+        input { width: 100%; }
+      }
+    }
+  }
+  .attendance-table {
+    min-width: 650px;
+  }
+  .table-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
 }

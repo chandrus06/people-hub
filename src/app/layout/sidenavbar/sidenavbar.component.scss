@@ -2,16 +2,54 @@
     height: 100%;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
 }
 
 .sidebar-header {
-    padding: 1.5rem 1rem;
+    padding: 1rem;
+    min-height: 64px;
     border-bottom: 1px solid var(--surface-border, #e5e7eb);
-    
-    h3 {
-        color: var(--primary-color, #4f46e5);
-        font-weight: 600;
-        font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    .sidebar-logo {
+        height: 2rem;
+        width: auto;
+        max-width: 165px;
+        object-fit: contain;
+    }
+
+    .hamburger-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        border: 1px solid var(--surface-border, #e5e7eb);
+        background-color: var(--surface-card, #ffffff);
+        color: #1e1b4b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 0.2s, color 0.2s;
+
+        i {
+            font-size: 1.1rem;
+        }
+
+        &:hover {
+            background-color: var(--surface-hover, #f3f4f6);
+            color: var(--primary-color, #4f46e5);
+        }
+    }
+}
+
+.static-sidebar.collapsed {
+    .sidebar-header {
+        justify-content: center;
+        padding: 1rem 0.5rem;
     }
 }
 
@@ -19,13 +57,15 @@
     flex: 1;
     border: none;
     border-radius: 0;
-    
+
     .p-menuitem-link {
         padding: 0.875rem 1.25rem;
-        margin: 0.35rem 1rem;
+        margin: 0.35rem 0.75rem;
         border-radius: 0.5rem;
         transition: all 0.2s ease-in-out;
-        
+        display: flex;
+        align-items: center;
+
         &:hover {
             background-color: var(--surface-hover, #f3f4f6);
         }
@@ -45,13 +85,31 @@
             }
         }
     }
-    
+
     .p-menuitem-icon {
         margin-right: 1rem;
         font-size: 1.2rem;
+        flex-shrink: 0;
     }
-    
+
     .p-menuitem-text {
         font-weight: 500;
+        white-space: nowrap;
+    }
+
+    &.collapsed-menu {
+        .p-menuitem-link {
+            justify-content: center;
+            padding: 0.875rem;
+            margin: 0.35rem 0.6rem;
+        }
+
+        .p-menuitem-icon {
+            margin-right: 0;
+        }
+
+        .p-menuitem-text {
+            display: none;
+        }
     }
 }

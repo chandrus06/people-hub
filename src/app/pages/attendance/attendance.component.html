@@ -51,30 +51,32 @@
     </div>
 
     <!-- Table -->
-    <table class="attendance-table">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Day</th>
-          <th>Login Time</th>
-          <th>Logout Time</th>
-          <th>Total Hours</th>
-          <th>Status</th>
-          <th>Notes / Location</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let row of attendanceRecords">
-          <td class="bold-text">{{ row.date }}</td>
-          <td class="grey-text">{{ row.day }}</td>
-          <td class="bold-text blue-text">{{ row.loginTime }}</td>
-          <td class="bold-text blue-text">{{ row.logoutTime }}</td>
-          <td class="bold-text purple-text">{{ row.totalHours }}</td>
-          <td><span class="status-pill" [ngClass]="row.statusClass">{{ row.status }}</span></td>
-          <td class="grey-text">{{ row.notes }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="table-responsive">
+      <table class="attendance-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Day</th>
+            <th>Login Time</th>
+            <th>Logout Time</th>
+            <th>Total Hours</th>
+            <th>Status</th>
+            <th>Notes / Location</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of attendanceRecords">
+            <td class="bold-text">{{ row.date }}</td>
+            <td class="grey-text">{{ row.day }}</td>
+            <td class="bold-text blue-text">{{ row.loginTime }}</td>
+            <td class="bold-text blue-text">{{ row.logoutTime }}</td>
+            <td class="bold-text purple-text">{{ row.totalHours }}</td>
+            <td><span class="status-pill" [ngClass]="row.statusClass">{{ row.status }}</span></td>
+            <td class="grey-text">{{ row.notes }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <!-- Footer -->
     <div class="table-footer">

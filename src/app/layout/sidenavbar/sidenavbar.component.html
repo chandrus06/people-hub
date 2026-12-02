@@ -1,11 +1,24 @@
-<div class="static-sidebar">
+<div class="static-sidebar" [class.collapsed]="collapsed && !mobileOpen">
   <div class="sidebar-header">
-    <!-- <h3 style="margin: 0; padding: 1rem;">Navigation</h3> -->
     <img
+      *ngIf="!collapsed || mobileOpen"
       src="assets/images/compact-lockup.png"
       alt="Logo"
-      style="height: 2rem; width: auto"
+      class="sidebar-logo"
     />
+    <button
+      type="button"
+      class="hamburger-btn"
+      (click)="onHamburgerClick()"
+      [attr.aria-label]="collapsed && !mobileOpen ? 'Expand navigation' : 'Collapse navigation'"
+      [attr.aria-expanded]="!(collapsed && !mobileOpen)"
+    >
+      <i class="pi pi-bars"></i>
+    </button>
   </div>
-  <p-menu [model]="items" [style]="{ width: '100%', border: 'none' }"></p-menu>
+  <p-menu
+    [model]="items"
+    [style]="{ width: '100%', border: 'none' }"
+    [styleClass]="collapsed && !mobileOpen ? 'collapsed-menu' : ''"
+  ></p-menu>
 </div>

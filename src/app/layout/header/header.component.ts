@@ -60,6 +60,10 @@ export class HeaderComponent implements OnInit {
     this.showUserModal = true;
   }
 
+  onToggleSidebar() {
+    this.toggleSidebar.emit();
+  }
+
   signOut() {
     this.showUserModal = false;
     this.authService.logout();

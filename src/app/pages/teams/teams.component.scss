@@ -130,3 +130,26 @@
     color: #6b7280;
   }
 }
+
+@media (max-width: 768px) {
+  .header-section {
+    margin-bottom: 1.25rem;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+    }
+  }
+
+  .teams-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .team-header {
+    padding: 1rem;
+  }
+}

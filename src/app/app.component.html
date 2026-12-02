@@ -1,11 +1,27 @@
 <div [ngClass]="{'layout-wrapper': !isLoginPage, 'login-layout': isLoginPage}">
     <ng-container *ngIf="!isLoginPage">
-        <!-- Static Sidenav Component -->
-        <app-sidenavbar class="static-sidebar-container"></app-sidenavbar>
+        <!-- Mobile Sidebar Backdrop -->
+        <div
+          class="sidebar-backdrop"
+          *ngIf="mobileSidebarOpen"
+          (click)="closeMobileSidebar()"
+        ></div>
+
+        <!-- Static / Collapsible Sidenav Component -->
+        <app-sidenavbar
+          class="static-sidebar-container"
+          [class.collapsed]="sidebarCollapsed && !mobileSidebarOpen"
+          [class.mobile-open]="mobileSidebarOpen"
+          [(collapsed)]="sidebarCollapsed"
+          [(mobileOpen)]="mobileSidebarOpen"
+        ></app-sidenavbar>
 
         <!-- Main Content Area -->
         <div class="main-content-wrapper">
-            <app-header title="CRUD group of IT solutions People Hub"></app-header>
+            <app-header
+              title="CRUD group of IT solutions People Hub"
+              (toggleSidebar)="toggleMobileSidebar()"
+            ></app-header>
 
             <main class="layout-content">
                 <router-outlet></router-outlet>

@@ -10,8 +10,6 @@
 
 .dashboard-container {
   padding: 1rem 1.5rem;
-  max-width: 1400px;
-  margin: 0 auto;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   flex-grow: 1;
   display: flex;
@@ -512,9 +510,41 @@
     overflow: auto;
     height: auto;
   }
+  .dashboard-container {
+    overflow: visible;
+  }
 }
 @media (max-width: 768px) {
+  .dashboard-container {
+    padding: 0.5rem;
+  }
+  .header-section {
+    h1 {
+      font-size: 1.15rem;
+    }
+    .subtitle {
+      font-size: 0.82rem;
+    }
+  }
   .dashboard-grid, .banner-grid {
     grid-template-columns: 1fr;
+  }
+  .attendance-content .progress-area .progress-labels {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .banner-card {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 420px) {
+  .attendance-content .time-blocks {
+    flex-direction: column;
+    align-items: stretch;
+
+    .arrow {
+      align-self: center;
+      transform: rotate(90deg);
+    }
   }
 }
