@@ -12,22 +12,41 @@
       <div class="card-header">Today's Attendance</div>
       <div class="attendance-content">
         <div class="time-blocks">
-          <div class="time-block filled">
-            <div class="icon-wrapper blue"><i class="pi pi-sign-in"></i></div>
+          <div
+            class="time-block clickable"
+            [ngClass]="inTimeDate ? 'filled' : 'dashed'"
+            (click)="onInTimeClick()"
+          >
+            <div class="icon-wrapper" [ngClass]="inTimeDate ? 'blue' : 'grey'">
+              <i class="pi pi-sign-in"></i>
+            </div>
             <span class="label">IN TIME</span>
             <span class="time">{{ attendanceStats.inTime }}</span>
           </div>
           <div class="arrow"><i class="pi pi-arrow-right-arrow-left"></i></div>
-          <div class="time-block dashed">
-            <div class="icon-wrapper grey"><i class="pi pi-sign-out"></i></div>
+          <div
+            class="time-block clickable"
+            [ngClass]="outTimeDate ? 'filled' : 'dashed'"
+            (click)="onOutTimeClick()"
+          >
+            <div class="icon-wrapper" [ngClass]="outTimeDate ? 'blue' : 'grey'">
+              <i class="pi pi-sign-out"></i>
+            </div>
             <span class="label">OUT TIME</span>
             <span class="time">{{ attendanceStats.outTime }}</span>
           </div>
         </div>
         <div class="progress-area">
           <div class="progress-labels">
-            <span class="worked"><i class="pi pi-clock"></i> Worked: {{ attendanceStats.workedHours }}h / {{ attendanceStats.totalHours }}h</span>
-            <span class="status-pill present">{{ attendanceStats.status }}</span>
+            <span class="worked"><i class="pi pi-clock"></i> Worked: {{ workedDurationText }} / {{ attendanceStats.totalHours }}h ({{ workedPercentage | number:'1.0-0' }}%)</span>
+            <span
+              class="status-pill"
+              [ngClass]="{
+                present: attendanceStats.status === 'PRESENT',
+                'checked-in': attendanceStats.status === 'CHECKED IN',
+                'not-marked': attendanceStats.status === 'NOT MARKED'
+              }"
+            >{{ attendanceStats.status }}</span>
           </div>
           <div class="progress-bar-container">
             <div class="progress-bar-fill" [style.width.%]="workedPercentage"></div>

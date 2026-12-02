@@ -122,6 +122,17 @@
       background-color: transparent;
     }
 
+    &.clickable {
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+
+      &:hover {
+        border-color: #3b82f6;
+        background-color: #eff6ff;
+        transform: translateY(-1px);
+      }
+    }
+
     .icon-wrapper {
       width: 24px;
       height: 24px;
@@ -189,6 +200,16 @@
         &.present {
           background-color: #ecfdf5;
           color: #10b981;
+        }
+
+        &.checked-in {
+          background-color: #eff6ff;
+          color: #3b82f6;
+        }
+
+        &.not-marked {
+          background-color: #f1f5f9;
+          color: #64748b;
         }
       }
     }
