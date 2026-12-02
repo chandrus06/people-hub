@@ -35,10 +35,23 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     this.apiService.getLoggedInUser().subscribe((response: any) => {
-      this.user = response || {};
-
-      if (!this.user) {
-        this.user = localStorage.getItem('loggedInUser');
+      if (response && Object.keys(response).length > 0) {
+        this.user = response;
+      } else {
+        if (typeof localStorage !== 'undefined') {
+          const storedUser = localStorage.getItem('loggedInUser');
+          if (storedUser) {
+            try {
+              this.user = JSON.parse(storedUser);
+            } catch (e) {
+              this.user = {};
+            }
+          } else {
+            this.user = {};
+          }
+        } else {
+          this.user = {};
+        }
       }
     });
   }

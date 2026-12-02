@@ -1,7 +1,7 @@
 <p-toolbar styleClass="layout-header custom-header">
   <div class="p-toolbar-group-start">
     <h2 class="header-title">
-      CRUD group of IT solutions People Hub
+      CRUD group of IT solutions
     </h2>
   </div>
   <div class="p-toolbar-group-end">
@@ -43,7 +43,7 @@
         <div class="user-details">
           <div class="user-row">
             <span class="label">Employee ID</span>
-            <span>{{ user.empId }}</span>
+            <span>{{ user.employeeId || user.empId || 'N/A' }}</span>
           </div>
 
           <div class="user-row">
@@ -63,7 +63,7 @@
 
           <div class="user-row">
             <span class="label">Company Name</span>
-            <span>{{ user.company }}</span>
+            <span>{{ user.companyName || user.company || user.companyname || 'N/A' }}</span>
           </div>
         </div>
       </div>

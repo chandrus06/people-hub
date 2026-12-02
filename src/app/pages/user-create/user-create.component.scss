@@ -192,6 +192,8 @@
   .dept-cell { color: #312e81; }
 
   ::ng-deep .p-badge {
+    width: auto;
+    height: auto;
     border-radius: 20px;
     padding: 0.3rem 0.6rem;
     font-size: 0.7rem;
