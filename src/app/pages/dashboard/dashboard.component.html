@@ -14,7 +14,7 @@
         <div class="time-blocks">
           <div
             class="time-block clickable"
-            [ngClass]="inTimeDate ? 'filled' : 'dashed'"
+            [ngClass]="[ inTimeDate ? 'filled' : 'dashed', isSignedIn ? 'disable-click' : '' ]"
             (click)="onInTimeClick()"
           >
             <div class="icon-wrapper" [ngClass]="inTimeDate ? 'blue' : 'grey'">
@@ -44,7 +44,8 @@
               [ngClass]="{
                 present: attendanceStats.status === 'PRESENT',
                 'checked-in': attendanceStats.status === 'CHECKED IN',
-                'not-marked': attendanceStats.status === 'NOT MARKED'
+                'not-marked': attendanceStats.status === 'NOT MARKED',
+                'not-enough': attendanceStats.status === 'Not Enough'
               }"
             >{{ attendanceStats.status }}</span>
           </div>

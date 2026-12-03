@@ -103,6 +103,10 @@
     gap: 0.5rem;
   }
 
+  .disable-click{
+    pointer-events: none;
+  }
+
   .time-block {
     flex: 1;
     display: flex;
@@ -211,6 +215,11 @@
           background-color: #f1f5f9;
           color: #64748b;
         }
+
+        &.not-enough {
+          background-color: #ecfdf5;
+          color: red;
+        } 
       }
     }
   }

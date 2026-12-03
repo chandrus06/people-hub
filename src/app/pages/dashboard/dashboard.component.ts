@@ -31,6 +31,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   inTimeDate: Date | null = null;
   outTimeDate: Date | null = null;
   workedDurationText = '0h 00m';
+  isSignedIn: boolean = false;
+
   private attendanceTimer: ReturnType<typeof setInterval> | null = null;
 
   attendanceStats = {
@@ -279,7 +281,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
         if (!isNaN(parsedOut.getTime())) {
           this.outTimeDate = parsedOut;
           this.attendanceStats.outTime = this.formatTime(parsedOut);
+        }
+
+        if (this.attendanceStats.workedHours > 6) {
           this.attendanceStats.status = 'PRESENT';
+        } else if (this.attendanceStats.workedHours < 6) {
+          this.attendanceStats.status = 'Not Enough';
         }
       }
       this.updateWorkedDuration();

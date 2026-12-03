@@ -56,7 +56,6 @@
         <thead>
           <tr>
             <th>Date</th>
-            <th>Day</th>
             <th>Login Time</th>
             <th>Logout Time</th>
             <th>Total Hours</th>
@@ -67,9 +66,8 @@
         <tbody>
           <tr *ngFor="let row of attendanceRecords">
             <td class="bold-text">{{ row.date }}</td>
-            <td class="grey-text">{{ row.day }}</td>
-            <td class="bold-text blue-text">{{ row.loginTime }}</td>
-            <td class="bold-text blue-text">{{ row.logoutTime }}</td>
+            <td class="bold-text blue-text">{{ row.punchInTime }}</td>
+            <td class="bold-text blue-text">{{ row.punchOutTime }}</td>
             <td class="bold-text purple-text">{{ row.totalHours }}</td>
             <td><span class="status-pill" [ngClass]="row.statusClass">{{ row.status }}</span></td>
             <td class="grey-text">{{ row.notes }}</td>
